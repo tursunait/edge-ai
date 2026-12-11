@@ -1,0 +1,339 @@
+{
+  "meta": {
+    "weights": "yolov9t_squirrel_best.pt",
+    "test_images": 79,
+    "test_objects": 86,
+    "classes": {
+      "0": "Squirrel",
+      "1": "Rabbit"
+    },
+    "img_size": 416,
+    "conf": 0.25,
+    "nms_iou": 0.7,
+    "calibration_images": 64,
+    "pgd_steps": 10,
+    "runtime_s": 1089,
+    "note": "Both AIMET default and HTP v75 configs quantize conv weights per output channel; their INT4 results were identical, so one INT4 variant is reported."
+  },
+  "corruptions": [
+    {
+      "condition": "clean",
+      "model": "FP32",
+      "recall": 0.8837209302325582,
+      "precision": 0.7835051546391752,
+      "mean_conf_on_hits": 0.7139716148376465,
+      "mAP50": 0.8846633900941524
+    },
+    {
+      "condition": "clean",
+      "model": "INT8 (HTP v75)",
+      "recall": 0.8837209302325582,
+      "precision": 0.7676767676767676,
+      "mean_conf_on_hits": 0.6778632402420044,
+      "mAP50": 0.8868563004118998
+    },
+    {
+      "condition": "clean",
+      "model": "INT4 weights (HTP v75)",
+      "recall": 0.37209302325581395,
+      "precision": 0.6530612244897959,
+      "mean_conf_on_hits": 0.5080188512802124,
+      "mAP50": 0.4683539093640922
+    },
+    {
+      "condition": "gaussian noise (sigma 0.08)",
+      "model": "FP32",
+      "recall": 0.47674418604651164,
+      "precision": 0.5694444444444444,
+      "mean_conf_on_hits": 0.6331924200057983,
+      "mAP50": 0.49255393666939257
+    },
+    {
+      "condition": "gaussian noise (sigma 0.08)",
+      "model": "INT8 (HTP v75)",
+      "recall": 0.45348837209302323,
+      "precision": 0.5909090909090909,
+      "mean_conf_on_hits": 0.6224055290222168,
+      "mAP50": 0.4704648824589471
+    },
+    {
+      "condition": "gaussian noise (sigma 0.08)",
+      "model": "INT4 weights (HTP v75)",
+      "recall": 0.08139534883720931,
+      "precision": 0.7777777777777778,
+      "mean_conf_on_hits": 0.39676839113235474,
+      "mAP50": 0.09375
+    },
+    {
+      "condition": "blur (7x7)",
+      "model": "FP32",
+      "recall": 0.627906976744186,
+      "precision": 0.6506024096385542,
+      "mean_conf_on_hits": 0.6242133378982544,
+      "mAP50": 0.5744971189151564
+    },
+    {
+      "condition": "blur (7x7)",
+      "model": "INT8 (HTP v75)",
+      "recall": 0.5930232558139535,
+      "precision": 0.6455696202531646,
+      "mean_conf_on_hits": 0.5993245840072632,
+      "mAP50": 0.5311141263342503
+    },
+    {
+      "condition": "blur (7x7)",
+      "model": "INT4 weights (HTP v75)",
+      "recall": 0.2558139534883721,
+      "precision": 0.8148148148148148,
+      "mean_conf_on_hits": 0.4623781144618988,
+      "mAP50": 0.26241028708133973
+    },
+    {
+      "condition": "JPEG (quality 15)",
+      "model": "FP32",
+      "recall": 0.627906976744186,
+      "precision": 0.7297297297297297,
+      "mean_conf_on_hits": 0.5960857272148132,
+      "mAP50": 0.6117942141383113
+    },
+    {
+      "condition": "JPEG (quality 15)",
+      "model": "INT8 (HTP v75)",
+      "recall": 0.5930232558139535,
+      "precision": 0.7846153846153846,
+      "mean_conf_on_hits": 0.5653148889541626,
+      "mAP50": 0.5958616866047317
+    },
+    {
+      "condition": "JPEG (quality 15)",
+      "model": "INT4 weights (HTP v75)",
+      "recall": 0.16279069767441862,
+      "precision": 0.5833333333333334,
+      "mean_conf_on_hits": 0.4473266005516052,
+      "mAP50": 0.19879599567099568
+    },
+    {
+      "condition": "low light (35%)",
+      "model": "FP32",
+      "recall": 0.7674418604651163,
+      "precision": 0.75,
+      "mean_conf_on_hits": 0.7058921456336975,
+      "mAP50": 0.8028888672443759
+    },
+    {
+      "condition": "low light (35%)",
+      "model": "INT8 (HTP v75)",
+      "recall": 0.8023255813953488,
+      "precision": 0.8023255813953488,
+      "mean_conf_on_hits": 0.6495712995529175,
+      "mAP50": 0.8196759590331274
+    },
+    {
+      "condition": "low light (35%)",
+      "model": "INT4 weights (HTP v75)",
+      "recall": 0.2441860465116279,
+      "precision": 0.7777777777777778,
+      "mean_conf_on_hits": 0.47128987312316895,
+      "mAP50": 0.2839708800186741
+    }
+  ],
+  "object_removal": [
+    {
+      "model": "FP32",
+      "residual_detection_rate": 0.23255813953488372,
+      "fully_erased_image_rate": 0.5569620253164557
+    },
+    {
+      "model": "INT8 (HTP v75)",
+      "residual_detection_rate": 0.1744186046511628,
+      "fully_erased_image_rate": 0.6075949367088608
+    },
+    {
+      "model": "INT4 weights (HTP v75)",
+      "residual_detection_rate": 0.08139534883720931,
+      "fully_erased_image_rate": 0.8354430379746836
+    }
+  ],
+  "adversarial": [
+    {
+      "epsilon": "1/255",
+      "attack_crafted_on": "FP32",
+      "evaluated_on": "FP32",
+      "white_box": true,
+      "recall": 0.05813953488372093,
+      "precision": 0.5,
+      "mean_conf_on_hits": 0.5326632857322693,
+      "mAP50": 0.09872159090909091
+    },
+    {
+      "epsilon": "1/255",
+      "attack_crafted_on": "FP32",
+      "evaluated_on": "INT8 (HTP v75)",
+      "white_box": false,
+      "recall": 0.05813953488372093,
+      "precision": 0.5555555555555556,
+      "mean_conf_on_hits": 0.5194207429885864,
+      "mAP50": 0.09872159090909091
+    },
+    {
+      "epsilon": "1/255",
+      "attack_crafted_on": "FP32",
+      "evaluated_on": "INT4 weights (HTP v75)",
+      "white_box": false,
+      "recall": 0.13953488372093023,
+      "precision": 0.7058823529411765,
+      "mean_conf_on_hits": 0.48816946148872375,
+      "mAP50": 0.22031250000000002
+    },
+    {
+      "epsilon": "1/255",
+      "attack_crafted_on": "INT8 (HTP v75)",
+      "evaluated_on": "FP32",
+      "white_box": false,
+      "recall": 0.08139534883720931,
+      "precision": 0.7777777777777778,
+      "mean_conf_on_hits": 0.48653045296669006,
+      "mAP50": 0.14417613636363635
+    },
+    {
+      "epsilon": "1/255",
+      "attack_crafted_on": "INT8 (HTP v75)",
+      "evaluated_on": "INT8 (HTP v75)",
+      "white_box": true,
+      "recall": 0.05813953488372093,
+      "precision": 0.7142857142857143,
+      "mean_conf_on_hits": 0.5175120234489441,
+      "mAP50": 0.09872159090909091
+    },
+    {
+      "epsilon": "1/255",
+      "attack_crafted_on": "INT8 (HTP v75)",
+      "evaluated_on": "INT4 weights (HTP v75)",
+      "white_box": false,
+      "recall": 0.16279069767441862,
+      "precision": 0.8235294117647058,
+      "mean_conf_on_hits": 0.4724787771701813,
+      "mAP50": 0.2831075174825175
+    },
+    {
+      "epsilon": "2/255",
+      "attack_crafted_on": "FP32",
+      "evaluated_on": "FP32",
+      "white_box": true,
+      "recall": 0.0,
+      "precision": 0.0,
+      "mean_conf_on_hits": 0.0,
+      "mAP50": 0.0
+    },
+    {
+      "epsilon": "2/255",
+      "attack_crafted_on": "FP32",
+      "evaluated_on": "INT8 (HTP v75)",
+      "white_box": false,
+      "recall": 0.0,
+      "precision": 0.0,
+      "mean_conf_on_hits": 0.0,
+      "mAP50": 0.0
+    },
+    {
+      "epsilon": "2/255",
+      "attack_crafted_on": "FP32",
+      "evaluated_on": "INT4 weights (HTP v75)",
+      "white_box": false,
+      "recall": 0.11627906976744186,
+      "precision": 1.0,
+      "mean_conf_on_hits": 0.41755977272987366,
+      "mAP50": 0.19744318181818182
+    },
+    {
+      "epsilon": "2/255",
+      "attack_crafted_on": "INT8 (HTP v75)",
+      "evaluated_on": "FP32",
+      "white_box": false,
+      "recall": 0.023255813953488372,
+      "precision": 1.0,
+      "mean_conf_on_hits": 0.3016272783279419,
+      "mAP50": 0.045454545454545456
+    },
+    {
+      "epsilon": "2/255",
+      "attack_crafted_on": "INT8 (HTP v75)",
+      "evaluated_on": "INT8 (HTP v75)",
+      "white_box": true,
+      "recall": 0.011627906976744186,
+      "precision": 1.0,
+      "mean_conf_on_hits": 0.2821798026561737,
+      "mAP50": 0.022727272727272728
+    },
+    {
+      "epsilon": "2/255",
+      "attack_crafted_on": "INT8 (HTP v75)",
+      "evaluated_on": "INT4 weights (HTP v75)",
+      "white_box": false,
+      "recall": 0.11627906976744186,
+      "precision": 0.8333333333333334,
+      "mean_conf_on_hits": 0.47160857915878296,
+      "mAP50": 0.19744318181818182
+    },
+    {
+      "epsilon": "4/255",
+      "attack_crafted_on": "FP32",
+      "evaluated_on": "FP32",
+      "white_box": true,
+      "recall": 0.011627906976744186,
+      "precision": 0.3333333333333333,
+      "mean_conf_on_hits": 0.35549405217170715,
+      "mAP50": 0.022727272727272728
+    },
+    {
+      "epsilon": "4/255",
+      "attack_crafted_on": "FP32",
+      "evaluated_on": "INT8 (HTP v75)",
+      "white_box": false,
+      "recall": 0.011627906976744186,
+      "precision": 0.5,
+      "mean_conf_on_hits": 0.30365923047065735,
+      "mAP50": 0.022727272727272728
+    },
+    {
+      "epsilon": "4/255",
+      "attack_crafted_on": "FP32",
+      "evaluated_on": "INT4 weights (HTP v75)",
+      "white_box": false,
+      "recall": 0.05813953488372093,
+      "precision": 0.625,
+      "mean_conf_on_hits": 0.41893547773361206,
+      "mAP50": 0.09872159090909091
+    },
+    {
+      "epsilon": "4/255",
+      "attack_crafted_on": "INT8 (HTP v75)",
+      "evaluated_on": "FP32",
+      "white_box": false,
+      "recall": 0.011627906976744186,
+      "precision": 0.25,
+      "mean_conf_on_hits": 0.5405999422073364,
+      "mAP50": 0.022727272727272728
+    },
+    {
+      "epsilon": "4/255",
+      "attack_crafted_on": "INT8 (HTP v75)",
+      "evaluated_on": "INT8 (HTP v75)",
+      "white_box": true,
+      "recall": 0.011627906976744186,
+      "precision": 0.5,
+      "mean_conf_on_hits": 0.44831448793411255,
+      "mAP50": 0.022727272727272728
+    },
+    {
+      "epsilon": "4/255",
+      "attack_crafted_on": "INT8 (HTP v75)",
+      "evaluated_on": "INT4 weights (HTP v75)",
+      "white_box": false,
+      "recall": 0.05813953488372093,
+      "precision": 0.7142857142857143,
+      "mean_conf_on_hits": 0.42427879571914673,
+      "mAP50": 0.06676136363636363
+    }
+  ]
+}

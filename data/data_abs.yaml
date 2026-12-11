@@ -1,0 +1,6 @@
+path: /home/claude/qexp/data
+train: train/images
+val: val/images
+test: test/images
+nc: 2
+names: ['Squirrel', 'Rabbit']
